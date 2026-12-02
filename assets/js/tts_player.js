@@ -26,16 +26,56 @@
     if(t&&t.textContent!==text)t.textContent=text;
   }
    
+  // 2026-12-01 提升到主作用域：浏览器不支持的判定在点击时也可能用到
+  function showTtsWarn(){
+    if(document.getElementById('gkTtsWarnMask'))return;
+    var mask=document.createElement('div');mask.id='gkTtsWarnMask';mask.className='read-history-mask';
+    var card=document.createElement('div');card.className='read-history-card';
+    var wt=document.createElement('div');wt.className='rh-title';wt.textContent='友情提示';
+    var wb=document.createElement('div');wb.className='rh-body';
+    wb.textContent='当前浏览器不支持语音朗读，请使用edge或其它支持语音朗读的浏览器。';
+    var act=document.createElement('div');act.className='rh-actions';
+    var no=document.createElement('button');no.type='button';no.className='rh-btn rh-no';no.textContent='关闭';
+    var yes=document.createElement('button');yes.type='button';yes.className='rh-btn rh-yes';yes.textContent='我知道了';
+    function closeWarn(){var m=document.getElementById('gkTtsWarnMask');if(m&&m.parentNode)m.parentNode.removeChild(m);}
+    no.addEventListener('click',closeWarn);
+    yes.addEventListener('click',closeWarn);
+    act.appendChild(no);act.appendChild(yes);
+    card.appendChild(wt);card.appendChild(wb);card.appendChild(act);
+    mask.appendChild(card);
+    (document.body||document.documentElement).appendChild(mask);
+  }
+
   if(!syn){
-    if(fab){fab.disabled=true;fab.setAttribute('aria-disabled','true');}
+    // 2026-12-01 用户定：浏览器不支持语音朗读时，三个入口（右侧浮动朗读按钮 / 标题后
+    // 播放按钮 / 光标浮动按钮）点击都要弹出「友情提示」框，样式复用阅读历史弹窗
+    // （read-history-mask / read-history-card），不再只是禁用按钮。
     if(tpTtsBtn){tpTtsBtn.disabled=true;setTip(tpTtsBtn,'当前浏览器不支持语音朗读');}
     if(panel)panel.classList.remove('open');
-    if(window.__gkSyncFabLock){window.__gkSyncFabLock();}
-    if(tip){
-      tip.textContent='当前浏览器不支持语音朗读';
-      tip.classList.add('show');
-      setTimeout(function(){tip.classList.remove('show');},5000);
+    if(fab){
+      fab.removeAttribute('disabled');fab.removeAttribute('aria-disabled');
+      fab.addEventListener('click',function(e){
+        e.preventDefault();e.stopPropagation();showTtsWarn();
+      });
+      // 2026-12-01 用户定：悬停即刷新气泡提示（浏览器不支持 → 友好文案）
+      if(tip){
+        fab.addEventListener('mouseenter',function(){tip.textContent='当前浏览器不支持语音朗读';tip.classList.add('show');});
+        fab.addEventListener('focus',function(){tip.textContent='当前浏览器不支持语音朗读';tip.classList.add('show');});
+        fab.addEventListener('mouseleave',function(){tip.classList.remove('show');});
+        fab.addEventListener('blur',function(){tip.classList.remove('show');});
+      }
     }
+    document.addEventListener('click',function(e){
+      var t=(e.target&&e.target.closest)?e.target.closest('.gk-tts-title-btn'):null;
+      if(!t)return;
+      e.preventDefault();e.stopPropagation();showTtsWarn();
+    },true);
+    document.addEventListener('click',function(e){
+      var t=(e.target&&e.target.closest)?e.target.closest('.tts-caret-read'):null;
+      if(!t)return;
+      e.preventDefault();e.stopPropagation();showTtsWarn();
+    },true);
+    if(window.__gkSyncFabLock){window.__gkSyncFabLock();}
     return;
   }
   if(!fab||!panel)return;
@@ -1000,9 +1040,69 @@
   var tipTimer=null;
   function hideTtsTip(){if(!tip)return;tip.classList.remove('show');if(tipTimer){clearTimeout(tipTimer);tipTimer=null;}}
   function showTtsTip(ms){if(!tip)return;hideTtsTip();tip.classList.add('show');if(ms){tipTimer=setTimeout(function(){tip.classList.remove('show');tipTimer=null;},ms);}}
+  // 2026-12-01 用户定：当前篇章不支持朗读（无对应 .note-slot，如封面/编撰说明/目录
+  // 等固定栏目）时，点右侧浮动朗读按钮不弹播放面板，只用原有气泡提示；支持朗读的
+  // 篇章才弹面板。修复面板打开后状态栏出现「当前篇不支持朗读」的遗留问题。
+  // 判断用三级兜底（滚动监听的 CUR.anchor 有节流/时序延迟，单靠它会在正文页误判）：
+  // ① __gkCurrent 的锚点查 slot；② location.hash 的元素向上找 slot；③ 视口内存在
+  // 任何 .note-slot（用户正看着某篇正文）即视为支持。三级全落空（真的在固定栏目）才提示。
+  function curNoteSupported(){
+    var tries=[];
+    try{var c=(window.__gkCurrent)?window.__gkCurrent():null;if(c&&c.anchor)tries.push(c.anchor);}catch(e){}
+    try{var h=(location.hash||'').replace(/^#/,'');if(h)tries.push(h);}catch(e){}
+    for(var i=0;i<tries.length;i++){
+      var a=tries[i];
+      try{if(a&&document.querySelector('.note-slot[data-anchor="'+a+'"]'))return true;}catch(e){}
+      try{var el=a?document.getElementById(a):null;
+        if(el&&el.closest&&el.closest('.note-slot'))return true;}catch(e){}
+    }
+    try{
+      var sl=document.querySelectorAll('.note-slot');
+      for(var j=0;j<sl.length;j++){
+        var r=sl[j].getBoundingClientRect();
+        if(r.top<window.innerHeight&&r.bottom>0)return true;
+      }
+    }catch(e){}
+    return false;
+  }
+  // 2026-12-01 用户定：悬停时预检测并【刷新气泡内容】——浏览器不支持→「当前浏览器
+  // 不支持语音朗读」；当前篇不支持→「当前篇不支持朗读」；都支持→默认「语音朗读」。
+  // 悬停展示气泡、移出隐藏；触屏等无悬停路径在点击时补实时检测。
+  function ttsBrowserSupported(){try{return !!(window.speechSynthesis&&window.SpeechSynthesisUtterance);}catch(e){return false;}}
+  function refreshFabTip(){
+    if(!tip)return;
+    if(!ttsBrowserSupported()){tip.textContent='当前浏览器不支持语音朗读';}
+    else if(fabSupport==='0'){tip.textContent='当前篇不支持朗读';}
+    else{tip.textContent='语音朗读';}
+  }
+  var fabSupport=null;   // '1'=支持朗读 / '0'=不支持 / null=未检测
+  function refreshFabSupport(){
+    try{fabSupport=curNoteSupported()?'1':'0';}catch(e){fabSupport=null;}
+  }
+  fab.addEventListener('mouseenter',function(){refreshFabSupport();refreshFabTip();showTtsTip();});
+  fab.addEventListener('focus',function(){refreshFabSupport();refreshFabTip();showTtsTip();});
+  fab.addEventListener('mouseleave',hideTtsTip);
+  fab.addEventListener('blur',hideTtsTip);
+  // 光标「从当前句子朗读」按钮的显示门槛（骨架 showCaret 调用）：浏览器与当前篇都支持才允许显示
+  window.__gkTtsGate=function(){
+    var b=ttsBrowserSupported(),n=false;
+    try{n=curNoteSupported();}catch(e){}
+    return {browser:b,note:n,ok:!!(b&&n)};
+  };
   fab.addEventListener('click',function(e){
     e.preventDefault();e.stopPropagation();
     var wasOpen=panel.classList.contains('open');
+    if(!wasOpen){
+      // 悬停缓存可能过期（鼠标停在按钮上未移出、期间切换了篇章，mouseenter 不会再触发），
+      // 故点击时实时重检；浏览器不支持走友情提示框，当前篇不支持走气泡。
+      refreshFabSupport();
+      if(!ttsBrowserSupported()){showTtsWarn();return;}
+      if(fabSupport==='0'){
+        refreshFabTip();
+        showTtsTip(2600);
+        return;
+      }
+    }
     togglePanel();
     if(wasOpen){showTtsTip(2200);}else{hideTtsTip();}
   });
