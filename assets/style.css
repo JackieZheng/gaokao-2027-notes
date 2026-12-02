@@ -19,10 +19,17 @@
 }
  
 @page cover {
-    margin: 2.4cm 2.8cm 3.5cm;
+    /* 封面页（2026-12-01）：窄边距 + 隐藏页眉页脚（page:cover 具名页会继承 @page
+       的 @top-right/@bottom-center，必须显式关掉，否则封面多一行书名小字） */
+    margin: 1.2cm;
+    @top-right { content: none; }
+    @bottom-center { content: none; }
 }
 @page :first {
-    margin: 2.4cm 2.8cm 3.5cm;
+    /* 封面页（2026-12-01 用户定）：窄页边距让大背景露出更多，封面卡片自带四边边距 */
+    margin: 1.2cm;
+    @top-right { content: none; }
+    @bottom-center { content: none; }
 }
 html {
     font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'SimSun', sans-serif;
@@ -92,13 +99,26 @@ body { margin: 0; }
     }
 }
 @media print {
-    .cover-frame { width: auto; max-width: none; height: auto !important; }
+    /* 2026-12-01 用户定封面版式（可点击版）：大背景由 build_notes 铺淡图（与正文页
+       同深浅 0.10，垫在文字层下面）；封面卡片由 Chrome 原生打印——四边留边距、
+       圆角、自带固定背景图（cover b64 <img>），文字可选中、徽章与「姊妹篇」等
+       链接保持可点击（禁合成死图）。卡片页边距 1.2cm+0.4/0.6cm ≈ 参考图 1.6~1.8cm。 */
+    /* 打印源里没有 .cover-frame 包裹（那是网页版 DOM），卡片样式直接落在 .cover-page */
     .cover-page {
-        width: 100%; max-width: none;    
-        height: 23.8cm !important;        
+        width: calc(100% - 0.8cm);
+        max-width: none;
+        /* 首页内容区高 27.3cm（29.7 − 上下 1.2cm×2）。卡片高度必须给亚像素取整留
+           余量：26.3cm 恰好填满时 Chrome 会把卡片尾部溢出到第 2 页（2026-12-01
+           用户截图实证），降到 26.0cm 留 0.3cm 缓冲；上下边距随之微调保持居中 */
+        height: 26.0cm !important;
+        margin: 0.55cm auto 0.5cm;
+        border-radius: 12px;
+        overflow: hidden;
+        aspect-ratio: auto;
         page: cover;
         transform: none !important;
-        --fw: 582px !important;
+        opacity: 1 !important;
+        --fw: 673px !important;
     }
 }
 .cover-page .bg-img {
@@ -118,7 +138,9 @@ body { margin: 0; }
         rgba(255,255,255,0.60) 80%,
         rgba(255,255,255,0.80) 100%);
 }
- 
+/* 打印时保留封面白色渐变（2026-12-01 用户定：卡片即网页封面原样，含白色柔光渐变，
+   背景图与文字都来自卡片自身，不再用整页清晰原图）。 */
+
 .cover-page h1 {
     font-family: 'Microsoft YaHei', 'PingFang SC', 'SimHei', sans-serif;
     font-size: clamp(2px, calc(var(--fw) * 0.068), 52px);
@@ -671,6 +693,14 @@ mark.stat {
     font-size: 10.5pt; color: #4A5A6A; text-align: center;
     line-height: 1.9; margin: 0 0 18pt;
 }
+/* 2026-12-01 用户定：四大章节标题（part-head）与下一篇正文属于一体——标题不留在
+   上一章末页底部，必须从新页顶部开始；page-break-after: avoid 保证标题后不与正文
+   分离、不单独占页。紧跟 part-head 的第一个分组标题/第一篇笔记取消强制分页
+   （城市篇为平铺结构，第一篇直接是 article.note 且无 first-in-group 类），
+   让章节标题 + 分组名/第一篇笔记连排在同一页。 */
+.part-head { page-break-before: always; page-break-after: avoid; }
+.part-head + .group-head,
+.part-head + article.note { page-break-before: auto; }
 article.note { page-break-before: always; }
  
 article.note.first-in-group { page-break-before: auto; }
@@ -718,6 +748,7 @@ article.note > h1 { margin-top: 0; text-align: center; }
 .fn-defs h3 { margin: 0 0 6pt; color: #4A5A6A; font-size: 10.5pt; }
 .fn-defs p { margin: 3pt 0; text-indent: 0; }
 .fn-defs .fn-key { color: #1F4E79; font-weight: 700; }
+.gk-gloss-bar { color: #1F6FB2; font-weight: 700; margin-right: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .group-head { page-break-before: always; }
  
 .group-head.first-group { page-break-before: auto; }
@@ -2274,6 +2305,19 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 .tts-caret.on { display: block; animation: ttsCaretBlink 1.1s steps(1,end) infinite; }
 @keyframes ttsCaretBlink { 0%,55% { opacity: .95; } 56%,100% { opacity: .05; } }
 
+/* 点击正文光标上方的「从当前句子朗读」浮层按钮 */
+.tts-caret-read {
+  position: fixed; z-index: 5001; display: none;
+  padding: 5px 11px; border: 1px solid rgba(31,111,178,.45); border-radius: 6px;
+  background: #1F6FB2; color: #fff; font-size: 12.5px; line-height: 1.2;
+  font-family: 'Microsoft YaHei','PingFang SC',sans-serif;
+  cursor: pointer; white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(31,78,121,.28);
+}
+.tts-caret-read.on { display: block; }
+.tts-caret-read:hover { background: #1A5C96; }
+@media print { .tts-caret, .tts-caret-read { display: none !important; } }
+
  
 .gk-tts-title-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -2555,3 +2599,8 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
   }
 }
 
+/* C 网页版懒加载占位 */.note-slot{min-height:140px;margin:0 0 1.2em;padding:.6em .9em;border:1px dashed #cdd9e5;border-radius:10px;background:rgba(250,252,255,.6);color:#8a99ad;font-size:13px;}
+.note-slot:not(.loaded){display:flex;align-items:center;justify-content:center;}
+.note-slot.loaded{border:none;background:none;padding:0;color:inherit;font-size:inherit;min-height:0;margin:0;}
+.slot-loading{display:block;padding:0;text-align:center;color:#9aa7b8;}
+.slot-error{color:#c0392b;padding:1.1em;text-align:center;}
