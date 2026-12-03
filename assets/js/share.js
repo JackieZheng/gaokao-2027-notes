@@ -44,7 +44,13 @@ function getIntro(anchor){
   var slot=document.querySelector('.note-slot[data-anchor="'+anchor+'"]');
   if(slot){var a=slot.querySelector('article.note');if(a)el=a;}
   if(!el){var h=document.getElementById(anchor);if(h&&h.closest){el=h.closest('article');}}
-  if(el){var p=el.querySelector('p');if(p)return p.textContent.replace(/\s+/g,' ').trim();}
+  if(el){var p=el.querySelector('p');if(p){
+    var cp=p.cloneNode(true);
+    var refs=cp.querySelectorAll('sup.fn-ref,sup[data-term]');
+    for(var i=0;i<refs.length;i++){if(refs[i].parentNode)refs[i].parentNode.removeChild(refs[i]);}
+    var t=cp.textContent.replace(/\s+/g,' ').trim();
+    return t.length>100?t.slice(0,100)+'……':t;
+  }}
   return '';
 }
  
