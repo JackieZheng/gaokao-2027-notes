@@ -70,7 +70,9 @@
         }
       }
       var xm = /x="([\d.]+)"/.exec(attrs);
-      if (xm) attrs = attrs.replace('x="' + xm[1] + '"', 'x="' + (parseFloat(xm[1]) + dPx / 2) + '"');
+      // 2026-12-05 修单位错位：text x 是 scale(.1) 预缩放单位，色块中心移动 dPx/2 像素
+      // → x 需移动 dPx/2*10 = dPx*5；旧代码 dPx/2 使文字中心偏右约 10px、尾字符被裁掉。
+      if (xm) attrs = attrs.replace('x="' + xm[1] + '"', 'x="' + (parseFloat(xm[1]) + dPx * 5) + '"');
       attrs = attrs.replace(/textLength="\d+"/, 'textLength="' + newTL + '"');
     }
     svg = svg.replace(vt[0], "<text" + attrs + ">" + esc(value) + "</text>");
