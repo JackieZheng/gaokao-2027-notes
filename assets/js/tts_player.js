@@ -591,13 +591,15 @@
       if(!window.__gkCaretReadBtn){
         var rb=document.createElement('button');
         rb.type='button'; rb.className='tts-caret-read'; rb.id='gkCaretReadBtn';
-        rb.textContent='从当前句子朗读';
+        rb.innerHTML='<svg class="tts-caret-read-ic" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"></path><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.06c1.48-.74 2.5-2.26 2.5-4.03z"></path></svg>从当前句子朗读';
         document.body.appendChild(rb); window.__gkCaretReadBtn=rb;
       }
       var cb=window.__gkCaretReadBtn;
-      cb.style.left=Math.max(4,(rect.left-4))+'px';
-      cb.style.top=Math.max(4,(rect.top-34))+'px';
       cb.classList.add('on');
+      var bh=(cb.offsetHeight||28);
+      var top=(rect.top<bh+10)?(rect.bottom+6):(rect.top-bh-6);
+      cb.style.left=Math.max(4,(rect.left-4))+'px';
+      cb.style.top=Math.max(4,top)+'px';
       if(window.__gkCaretReadTimer)clearTimeout(window.__gkCaretReadTimer);
       window.__gkCaretReadTimer=setTimeout(function(){ if(cb)cb.classList.remove('on'); },3000);
     }else if(window.__gkCaretReadBtn){window.__gkCaretReadBtn.classList.remove('on');}
@@ -625,7 +627,7 @@
     }
     return -1;
   }
-  document.addEventListener('click',function(e){showCaret(e.clientX,e.clientY);},false);
+  document.addEventListener('click',function(e){if(e.isTrusted)showCaret(e.clientX,e.clientY);},false);
   window.addEventListener('scroll',function(){hideCaret(true);},{passive:true});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hideCaret();});
    
