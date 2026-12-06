@@ -25,16 +25,105 @@
     slots.forEach(function(s){io.observe(s);});
   }else{slots.forEach(load);}
    
-  function go(h,kw){
+    /* 2026-12-06 修复「目录中词条项目无法点击跳转」：
+     锚点可能位于尚未懒加载的片段内部（如词条 #term-1 在 note-glossary 片段里）。
+     此时 getElementById 拿不到，原实现 return false 让委托层放行原生 hash 导航，
+     而目标元素根本不在 DOM —— 表现就是点了没反应。
+     按目录树的父子关系向上找：目录里词条项嵌在「附录 高报词条」节点下，
+     该节点在正文中的紧接兄弟正是承载词条内容的 note-slot。
+     定位到 slot 后走统一的懒加载 → 等 data-ready → 再滚到真正锚点。 */
+  function findSlot(id){
+    var el=document.getElementById(id);
+    if(el){var s0=el.closest?el.closest('.note-slot'):null;if(s0)return s0;}
+    if(!/^[a-zA-Z0-9_-]+$/.test(id))return null;
+    var a=document.querySelector('#tocList a[href="#'+id+'"]')||
+        document.querySelector('#bmPanel a[href="#'+id+'"]');
+    var li=a&&a.closest?a.closest('li'):null;
+    while(li){
+      var k=li.getAttribute?li.getAttribute('data-k'):null;
+      if(k){
+        var t=document.getElementById(k);
+        if(t){
+          var s1=t.closest?t.closest('.note-slot'):null;
+          if(s1)return s1;
+          var cur=t,up=0;
+          while(cur&&up<4){
+            var nx=cur,n=0;
+            while(nx&&n<6){
+              nx=nx.nextElementSibling;
+              if(!nx)break;
+              if(nx.classList&&nx.classList.contains('note-slot'))return nx;
+              var ins=nx.querySelector?nx.querySelector('.note-slot'):null;
+              if(ins)return ins;
+              n++;
+            }
+            up++;
+            cur=(cur.parentElement&&cur.parentElement!==document.body)?cur.parentElement:null;
+          }
+        }
+      }
+      var p=li.parentElement;
+      li=p&&p.closest?p.closest('li'):null;
+    }
+    return null;
+  }
+/* ===== v3.0.8：跳转落点回稳 =====
+     滚动到文档深处时，上方懒加载片段会陆续注入、把目标往下顶；
+     静态结构目标（part_thanks / part_acknowledge）没有 slot 可等 data-ready，
+     同步 scrollIntoView 之后落点就偏了。这里跳转后延时补滚两次，
+     并用 __gkProgScrollUntil / __gkUserScrollAt 区分程序滚动与用户手动滚动，
+     用户一旦自己滚过就不再干预。 ===== */
+window.__gkProgScrollUntil=0;
+window.__gkUserScrollAt=0;
+/* 不把 scroll 事件当用户脉冲：注入正文时的锚定调整与程序滚动也会触发它，
+   误判会让回稳循环提前退出（part_acknowledge 被顶到 top=48031 再没人拉回）。
+   用户脉冲只认真实输入事件，见下方 wheel/touchmove/mousedown/keydown 监听。 */
+['wheel','touchmove','mousedown','keydown'].forEach(function(ev){
+  document.addEventListener(ev,function(){
+    window.__gkUserScrollAt=(window.performance&&performance.now)?performance.now():Date.now();
+  },true);
+});
+function _scrollToEl(tg){
+  try{
+    window.__gkProgScrollUntil=((window.performance&&performance.now)?performance.now():Date.now())+600;
+    /* 临时切 auto 再还原：smooth 动画沿途扫过懒加载片段会撑高文档、把目标顶出视口 */
+    var _h=document.documentElement,_ob=_h?_h.style.scrollBehavior:'';
+    if(_h)_h.style.scrollBehavior='auto';
+    try{tg.scrollIntoView({block:'start'});}catch(e){}
+    if(_h)_h.style.scrollBehavior=_ob;
+  }catch(e){}
+}
+function _resettle(tg){
+var _jt=(window.performance&&performance.now)?performance.now():Date.now();
+var _t0=_jt,_stable=0;
+var _tick=function(){
+  var _now=(window.performance&&performance.now)?performance.now():Date.now();
+  try{
+    if(!tg||!tg.isConnected){_stable=99;return;}
+    if((window.__gkUserScrollAt||0)>_jt){_stable=99;return;}
+    var r=tg.getBoundingClientRect();
+    /* 已完全在视口内：顶部贴不满（贴近文档末尾）或已落定，都不再干预 */
+    if(r.top>=-2&&r.top<=(window.innerHeight||document.documentElement.clientHeight))
+      {_stable++;if(_stable>=4||_now-_t0>1200)return;}
+    else if(Math.abs(r.top)>2)_scrollToEl(tg);
+    _stable=0;
+  }catch(e){}
+  if(_stable>=99||_now-_t0>6000)return;
+  setTimeout(_tick,150);
+};
+setTimeout(_tick,220);
+}
+function go(h,kw){
      
     window.__gkSearchLock="";window.__gkSearchArmed=false;
     var id=h.replace(/^#/,'');
-    var slot=document.querySelector('.note-slot[data-anchor="'+id+'"]');
+    var slot=document.querySelector('.note-slot[data-anchor="'+id+'"]')||findSlot(id);
     if(!slot){
        
       var tg=document.getElementById(id);
       if(!tg)return false;
-      tg.scrollIntoView();
+      _scrollToEl(tg);
+      _resettle(tg);
        
       window.__gkJumpLock=id;
       try{history.replaceState(null,'',h);}catch(e){}
@@ -58,13 +147,14 @@
           window.__searchLocate(slot,kw);
           return;
         }
-        tg.scrollIntoView();
+        _scrollToEl(tg);
+        _resettle(tg);
          
         window.__gkJumpLock=id;
          
         requestAnimationFrame(function(){
           var r=tg.getBoundingClientRect();
-          if(Math.abs(r.top)>2)window.scrollBy(0,r.top);
+          if(Math.abs(r.top)>2){window.__gkProgScrollUntil=(window.performance&&performance.now)?performance.now()+600:Date.now()+600;window.scrollBy(0,r.top);}
         });
       });
     }
