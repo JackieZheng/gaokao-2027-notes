@@ -172,7 +172,7 @@ function go(h,kw){
   document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
     if(a){var h=a.getAttribute('href');if(h&&h.length>1){
       if(go(h,a.getAttribute('data-kw')||''))e.preventDefault();}}});
-  if(location.hash&&location.hash.length>1)go(location.hash,'');
+  var _gkInitHash=(window.__gkInitHash||location.hash||'').replace(/^#/,'');if(_gkInitHash.length>1)go('#'+_gkInitHash,'');
    
   window.go=go;
    
