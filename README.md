@@ -21,10 +21,10 @@
 
 <p align="center">
 <a href="https://github.com/JackieZheng/gaokao-2027-notes" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/%E5%BC%80%E6%BA%90%E5%9C%B0%E5%9D%80-Github-blue?style=flat-square&logo=github&logoColor=white" alt="Open Source Repo"></a>
-<a href="https://jackiezheng.github.io/gaokao-2027-notes/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E9%A2%84%E8%A7%88-GitHub_Pages-1F4E79?style=flat-square&logo=github&logoColor=white" alt="Docs Preview"></a>
+<a href="https://zhibei.admans.cn/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E9%A2%84%E8%A7%88-GitHub_Pages-1F4E79?style=flat-square&logo=github&logoColor=white" alt="Docs Preview"></a>
 </p>
 
-> 🎓 <a href="https://jackiezheng.github.io/gaokao-2027-guide/" target="_blank" rel="noopener noreferrer">《2027高考志愿填报指南》</a> 的姊妹篇 —— 指南讲方法，指北给资料。
+> 🎓 <a href="https://zhinan.admans.cn/" target="_blank" rel="noopener noreferrer">《2027高考志愿填报指南》</a> 的姊妹篇 —— 指南讲方法，指北给资料。
 
 《2027高考志愿填报指北》是「高报笔记」全库的原文汇编：把笔者（雪人老师）日常的文章及笔记，按分类完整汇编成一本可检索、可打印的书，分享给粉丝家长和同业老师，希望对您有所帮助。全书是一个单页 HTML，左侧导航可逐层级折叠，点击直达任一篇。
 
@@ -50,7 +50,7 @@
 
 ## 🧭 阅读方式
 
-- 🌐 **在线阅读**：<a href="https://jackiezheng.github.io/gaokao-2027-notes/" target="_blank" rel="noopener noreferrer">https://jackiezheng.github.io/gaokao-2027-notes/</a>
+- 🌐 **在线阅读**：<a href="https://zhibei.admans.cn/" target="_blank" rel="noopener noreferrer">https://zhibei.admans.cn/</a>
 - 🗂️ 左侧「指北导航」默认只显示一级条目，点 `▸` 逐层展开，可「全部展开 / 全部折叠」，展开状态记在浏览器本地；
 - 🔗 目录与导航中的每一条都能点击直达；`Ctrl/Cmd + B` 或 `Esc` 开关导航面板；点击任一层级，地址栏同步到该篇，浏览器标签页标题按「当前篇 - … - 一级 - 书名」显示层级链，便于收藏与分享；
 - ⏮️ 正文底部有「上一篇 / 当前篇 / 下一篇」翻篇导航条：按全书 1254 条目录顺序（封面 → 编撰说明 → 目录 → 第一篇专业篇 → … → 各篇）在相邻条目间跳转，「当前篇」圆钮回到当前篇开头，三个按钮带悬停提示；
@@ -66,7 +66,7 @@
 
 ## 🔗 关联项目
 
-本书的姊妹篇是 <a href="https://jackiezheng.github.io/gaokao-2027-guide/" target="_blank" rel="noopener noreferrer">《2027高考志愿填报指南》</a>（仓库 <a href="https://github.com/JackieZheng/gaokao-2027-guide" target="_blank" rel="noopener noreferrer">JackieZheng/gaokao-2027-guide</a>）。
+本书的姊妹篇是 <a href="https://zhinan.admans.cn/" target="_blank" rel="noopener noreferrer">《2027高考志愿填报指南》</a>（仓库 <a href="https://github.com/JackieZheng/gaokao-2027-guide" target="_blank" rel="noopener noreferrer">JackieZheng/gaokao-2027-guide</a>）。
 
 **指南讲方法，指北给资料**：《指南》是方法论手册，本册是资料汇编，两册主色调一绿一蓝配套使用：先用指南建立框架，再用指北查具体学校、专业与城市。笔记为日常资料整理，原有表述、年份与数据一律保留，涉及招生政策、批次、志愿数量与录取数据的部分，请结合当年各省教育考试院官方公告判断时效性。
 
