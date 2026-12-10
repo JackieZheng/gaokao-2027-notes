@@ -8,7 +8,7 @@
       SIZES=["min","small","normal","large","max","xl","xxl","xxxl","xxxxl","xxxxxl"],
       FONTS=["default","mashan","zhimang","kuai","uoqm","notosanstc","notosans","notosanshk","wenkai","marker","hei","xiaowei"];
    
-  var FONT_CSS_URL="assets/fonts/fonts.css?v=3.0.11",
+  var FONT_CSS_URL="assets/fonts/fonts.css?v=3.0.12",
       FONT_CSS_LOADED=false,FONT_CSS_PENDING=[];
   function ensureFontCss(cb){
     if(FONT_CSS_LOADED){if(cb){cb();}return;}
@@ -26,7 +26,7 @@
     document.head.appendChild(l);
   }
    
-  var INK_CSS_URL="assets/theme/theme-ink.css?v=3.0.11";
+  var INK_CSS_URL="assets/theme/theme-ink.css?v=3.0.12";
   function syncInkCss(on){
     var l=document.querySelector("link[data-gk-ink-css]");
     if(on&&!l){
@@ -111,7 +111,7 @@
   function fontManifest(cb){
     if(FMFONT){cb(FMFONT);return;}
     var s=document.createElement("script");
-    s.src="assets/fonts/manifest.js?v=3.0.11";
+    s.src="assets/fonts/manifest.js?v=3.0.12";
     s.onload=function(){FMFONT=window.GK_FONTS_MANIFEST||{};cb(FMFONT);};
     s.onerror=function(){FMFONT={};cb(FMFONT);};
     document.head.appendChild(s);
