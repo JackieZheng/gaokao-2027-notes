@@ -7,7 +7,7 @@ var fab=document.getElementById('searchFab'),panel=document.getElementById('sear
     hist=document.getElementById('searchHistory'),histList=document.getElementById('searchHistoryList'),
     histClear=document.getElementById('searchHistoryClear');
 if(!fab||!panel||!input||!results)return;
-var IDX='assets/search-index.js?v=3.0.12',KEY='gaokao_search_q_v1',MAX=60;
+var IDX='assets/search-index.js?v=3.0.13',KEY='gaokao_search_q_v1',MAX=60;
 var HKEY='gaokao_search_history_v1',HMAX=8,histSuppress=false;
  
 var histSel=-1,histTimer=null;
