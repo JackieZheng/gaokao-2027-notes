@@ -2616,6 +2616,8 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 .xr-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(31,79,121,.16);
   border-color:var(--gk-acc);}
 .xr-card-title{font-weight:700;font-size:1.02em;color:var(--gk-head);margin-bottom:.35em;line-height:1.4;}
+/* 2026-12-13 用户令：专题卡片标题前加 emoji 图标（build_notes.py xr_icons，顺序对应 xr_links） */
+.xr-card-title .xr-emoji{margin-right:.35em;font-size:1.06em;line-height:1;vertical-align:-.02em;}
 .xr-card-title::after{content:"\2197";margin-left:.4em;color:var(--gk-acc);font-size:.85em;opacity:.75;}
 .xr-card-desc{font-size:.88em;color:var(--gk-mut);line-height:1.6;}
 
@@ -2631,3 +2633,15 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 .xr-pdesc{font-size:.85em;color:var(--gk-mut);line-height:1.55;}
 @media(max-width:1000px){.xr-plat{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:720px){.xr-cards{grid-template-columns:1fr;}}
+/* 2026-12-13 用户定版方案D（先测 A 再否决，测试页 3 档对比后拍板）：
+   · 背景必须透明 —— 与「赞赏码卡片」一致：.bm-card 打印态为 background:transparent，
+     水彩背景透出，卡片感靠边框+圆角呈现（用户原话：透明度参考赞赏码卡片）。
+   · 右边框「显示不全」根因：1px 边框被打印栅格化抗锯齿摊薄发虚（PDF 内实为连续
+     矢量线，600dpi 逐行无断口），需加深颜色提升对比度（#C6D6E8→#8AA6C4）。
+   方案D = 透明底 + 1px #8AA6C4 加深边框（与赞赏码卡片同厚度，颜色深一档）。 */
+@media print {
+  .xr-card, .xr-pcard {
+    background: transparent !important;
+    border: 1px solid #8AA6C4 !important;
+  }
+}
