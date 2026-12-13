@@ -2605,3 +2605,27 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 .note-slot.loaded{border:none;background:none;padding:0;color:inherit;font-size:inherit;min-height:0;margin:0;}
 .slot-loading{display:block;padding:0;text-align:center;color:#9aa7b8;}
 .slot-error{color:#c0392b;padding:1.1em;text-align:center;}
+
+/* 附录《雪人老师专题》：两列外链卡片（2026-12-12 用户定） */
+.xr-cards{display:grid;grid-template-columns:1fr 1fr;gap:.9em;margin:1.2em 0 1.6em;}
+.xr-card{display:block;padding:1em 1.1em;border:1px solid var(--gk-line2);border-radius:12px;
+  background:var(--gk-surf);text-decoration:none;color:inherit;
+  transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
+.xr-card:hover,.xr-card:active,.xr-card:visited{text-decoration:none;}
+.xr-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(31,79,121,.16);
+  border-color:var(--gk-acc);}
+.xr-card-title{font-weight:700;font-size:1.02em;color:var(--gk-head);margin-bottom:.35em;line-height:1.4;}
+.xr-card-title::after{content:"\2197";margin-left:.4em;color:var(--gk-acc);font-size:.85em;opacity:.75;}
+.xr-card-desc{font-size:.88em;color:var(--gk-mut);line-height:1.6;}
+
+/* 附录《雪人老师自媒体矩阵》：8 平台品牌卡片（4 列 / 2 列自适应，2026-12-12 用户定） */
+.xr-plat{display:grid;grid-template-columns:repeat(4,1fr);gap:.9em;margin:1.2em 0 1.6em;}
+.xr-pcard{display:flex;flex-direction:column;padding:1em 1.1em;border:1px solid var(--gk-line2);
+  border-radius:12px;background:var(--gk-surf);}
+.xr-phead{display:flex;align-items:center;gap:.55em;margin-bottom:.55em;}
+.xr-pbadge{width:2.1em;height:2.1em;border-radius:8px;color:#fff;font-weight:700;font-size:1em;
+  display:flex;align-items:center;justify-content:center;flex:none;}
+.xr-pname{font-weight:700;font-size:1.02em;color:var(--gk-head);line-height:1.3;}
+.xr-pdesc{font-size:.85em;color:var(--gk-mut);line-height:1.55;}
+@media(max-width:1000px){.xr-plat{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:720px){.xr-cards{grid-template-columns:1fr;}}
