@@ -2641,7 +2641,8 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 /* 附录《雪人老师专题》：两列外链卡片（2026-12-12 用户定） */
 .xr-cards{display:grid;grid-template-columns:1fr 1fr;gap:.9em;margin:1.2em 0 1.6em;}
 .xr-card{display:block;padding:1em 1.1em;border:1px solid var(--gk-line2);border-radius:12px;
-  background:var(--gk-surf);text-decoration:none;color:inherit;
+  background:rgba(250,252,255,.6);text-decoration:none;color:inherit;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
   transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
 .xr-card:hover,.xr-card:active,.xr-card:visited{text-decoration:none;}
 .xr-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(31,79,121,.16);
@@ -2653,7 +2654,8 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 /* 附录《雪人老师自媒体矩阵》：8 平台品牌卡片（4 列 / 2 列自适应，2026-12-12 用户定） */
 .xr-plat{display:grid;grid-template-columns:repeat(4,1fr);gap:.9em;margin:1.2em 0 1.6em;}
 .xr-pcard{display:flex;flex-direction:column;padding:1em 1.1em;border:1px solid var(--gk-line2);
-  border-radius:12px;background:var(--gk-surf);}
+  border-radius:12px;background:rgba(250,252,255,.6);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;}
 .xr-phead{display:flex;align-items:center;gap:.55em;margin-bottom:.55em;}
 .xr-pbadge{width:2.1em;height:2.1em;border-radius:8px;color:#fff;font-weight:700;font-size:1em;
   display:flex;align-items:center;justify-content:center;flex:none;}
@@ -2668,7 +2670,7 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 <img src="https://zhibei.admans.cn/assets/cover_share_500.jpg" alt="" aria-hidden="true" data-wx-share-img style="position:absolute;width:0;height:0;overflow:hidden;border:0;">
 <div class="page-wm" style="background-image:url(assets/cover_onsite.jpg)" aria-hidden="true"></div>
 <p id="cover-gh-badges" align="center" dir="auto" style="display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;column-gap:5px;"><script src="assets/data/gh_badges.js?v=4.0.0"></script></p>
-<div class="cover-frame" id="coverFrame"><div class="cover-page" id="part_cover"><img class="bg-img" src="assets/cover_onsite.jpg" alt="封面"><div class="cover-overlay"><h1>2027高考志愿填报指北</h1><div class="cover-ver">Ver:4.0.0</div><div class="sub">高报笔记 / 高报宝典 / 高报百科 · 专业 / 院校 / 城市 / 攻略</div><div class="sub2">（家长与学生通用资料版）</div><div style="flex: 1;"></div><div class="cover-callout"><span class="cover-callout-title">本书收录什么</span><div class="cover-callout-body">· 四大篇章共 <mark class="stat"><span id="gk-stat-notes">863</span></mark> 篇高报笔记全文，全书共计约 <mark class="stat"><span id="gk-stat-wan">"407.7"</span></mark> 万字，约 <span id="cover-pages"><mark class="stat"><span id="gk-stat-pages">5404</span></mark></span> 页；<br>· 目录按原笔记目录编排，按门类、省份、城市与专题逐篇检索；<br>· 篇内脚注释义与术语词条一并收录，查得到、看得懂；<br>· 姊妹篇<a href="https://zhinan.admans.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开《2027高考志愿填报指南》" style="color:#12304A;text-decoration:none;border-bottom:1px dotted #164E8A;">《2027高考志愿填报指南》</a>讲方法，本书给资料。</div></div><div style="flex: 1;"></div><div class="cover-meta-wrap"><div class="cover-meta-box">本书适用对象：高中学生家长<br>编撰时间：2026年11月<br><span class="cover-note">说明：本册为高报笔记原文汇编，具体政策、批次、志愿数量与时间节点，均以“省教育考试院”官方最终公布为准。</span></div></div></div></div></div>
+<div class="cover-frame" id="coverFrame"><div class="cover-page" id="part_cover"><img class="bg-img" src="assets/cover_onsite.jpg" alt="封面"><div class="cover-overlay"><h1>2027高考志愿填报指北</h1><div class="cover-ver">Ver:4.0.0</div><div class="sub">高报笔记 / 高报宝典 / 高报百科 · 专业 / 院校 / 城市 / 攻略</div><div class="sub2">（家长与学生通用资料版）</div><div style="flex: 1;"></div><div class="cover-callout"><span class="cover-callout-title">本书收录什么</span><div class="cover-callout-body">· 四大篇章共 <mark class="stat"><span id="gk-stat-notes">863</span></mark> 篇高报笔记全文，全书共计约 <mark class="stat"><span id="gk-stat-wan">407.7</span></mark> 万字，约 <span id="cover-pages"><mark class="stat"><span id="gk-stat-pages">5404</span></mark></span> 页；<br>· 目录按原笔记目录编排，按门类、省份、城市与专题逐篇检索；<br>· 篇内脚注释义与术语词条一并收录，查得到、看得懂；<br>· 姊妹篇<a href="https://zhinan.admans.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开《2027高考志愿填报指南》" style="color:#12304A;text-decoration:none;border-bottom:1px dotted #164E8A;">《2027高考志愿填报指南》</a>讲方法，本书给资料。</div></div><div style="flex: 1;"></div><div class="cover-meta-wrap"><div class="cover-meta-box">本书适用对象：高中学生家长<br>编撰时间：2026年11月<br><span class="cover-note">说明：本册为高报笔记原文汇编，具体政策、批次、志愿数量与时间节点，均以“省教育考试院”官方最终公布为准。</span></div></div></div></div></div>
 <div class="print-zoom">
 <h1 id="part_editorial" style="page-break-before: always;">编撰说明</h1>
 <p style="text-indent: 2em;">本册<a href="https://zhibei.admans.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开本书在线阅读版" style="color:#12304A;text-decoration:none;border-bottom:1px dotted #164E8A;">《2027高考志愿填报指北》</a>（又名<a href="https://zhibei.admans.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开本书在线阅读版" style="color:#12304A;text-decoration:none;border-bottom:1px dotted #164E8A;">《高报笔记》</a>）是<a href="https://zhinan.admans.cn/" target="_blank" rel="noopener noreferrer" title="在新窗口打开《2027高考志愿填报指南》" style="color:#12304A;text-decoration:none;border-bottom:1px dotted #164E8A;">《2027高考志愿填报指南》</a>的姊妹篇。指南讲方法与规则，本册给资料与素材：把笔者（雪人老师）日常的文章及笔记，按分类完整汇编成一本可检索、可打印的书，分享给粉丝家长和同业老师，希望对您有所帮助。</p>

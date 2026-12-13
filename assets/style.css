@@ -2609,7 +2609,8 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 /* 附录《雪人老师专题》：两列外链卡片（2026-12-12 用户定） */
 .xr-cards{display:grid;grid-template-columns:1fr 1fr;gap:.9em;margin:1.2em 0 1.6em;}
 .xr-card{display:block;padding:1em 1.1em;border:1px solid var(--gk-line2);border-radius:12px;
-  background:var(--gk-surf);text-decoration:none;color:inherit;
+  background:rgba(250,252,255,.6);text-decoration:none;color:inherit;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
   transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
 .xr-card:hover,.xr-card:active,.xr-card:visited{text-decoration:none;}
 .xr-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(31,79,121,.16);
@@ -2621,7 +2622,8 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 /* 附录《雪人老师自媒体矩阵》：8 平台品牌卡片（4 列 / 2 列自适应，2026-12-12 用户定） */
 .xr-plat{display:grid;grid-template-columns:repeat(4,1fr);gap:.9em;margin:1.2em 0 1.6em;}
 .xr-pcard{display:flex;flex-direction:column;padding:1em 1.1em;border:1px solid var(--gk-line2);
-  border-radius:12px;background:var(--gk-surf);}
+  border-radius:12px;background:rgba(250,252,255,.6);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;}
 .xr-phead{display:flex;align-items:center;gap:.55em;margin-bottom:.55em;}
 .xr-pbadge{width:2.1em;height:2.1em;border-radius:8px;color:#fff;font-weight:700;font-size:1em;
   display:flex;align-items:center;justify-content:center;flex:none;}
