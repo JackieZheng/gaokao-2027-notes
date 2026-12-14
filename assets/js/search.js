@@ -7,7 +7,7 @@ var fab=document.getElementById('searchFab'),panel=document.getElementById('sear
     hist=document.getElementById('searchHistory'),histList=document.getElementById('searchHistoryList'),
     histClear=document.getElementById('searchHistoryClear');
 if(!fab||!panel||!input||!results)return;
-var IDX='assets/search-index.js?v=4.0.2',KEY='gaokao_search_q_v1',MAX=60;
+var IDX='assets/search-index.js?v=4.0.3',KEY='gaokao_search_q_v1',MAX=60;
 var HKEY='gaokao_search_history_v1',HMAX=8,histSuppress=false;
  
 var histSel=-1,histTimer=null;
@@ -17,7 +17,7 @@ function mb(n){return (n/1048576).toFixed(1)+' MB';}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
-function hint(){meta.textContent='可输入多个关键词，用空格分隔（或关系）';
+function hint(){meta.textContent='可输入多个关键词，用空格分隔（或关系）。Windows下Ctrl+F，苹果电脑⌘+F，打开"全文检索"功能。';
   results.innerHTML='<div class="search-empty">支持全文检索，未加载的笔记也能搜到。</div>';}
  
 function getHist(){try{return JSON.parse(localStorage.getItem(HKEY)||'[]');}catch(e){return [];}}
