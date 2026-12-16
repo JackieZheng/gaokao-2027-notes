@@ -7,7 +7,7 @@ var fab=document.getElementById('searchFab'),panel=document.getElementById('sear
     hist=document.getElementById('searchHistory'),histList=document.getElementById('searchHistoryList'),
     histClear=document.getElementById('searchHistoryClear');
 if(!fab||!panel||!input||!results)return;
-var IDX='assets/search-index.js?v=4.0.5',KEY='gaokao_search_q_v1',MAX=60;
+var IDX='assets/search-index.js?v=4.0.6',KEY='gaokao_search_q_v1',MAX=60;
 var HKEY='gaokao_search_history_v1',HMAX=8,histSuppress=false;
  
 var histSel=-1,histTimer=null;
@@ -117,7 +117,7 @@ function loadManifest(){
 function loadScripts(){
   var i=0,n=MF.parts.length,received=0;
   meta.textContent='首次载入全文索引，正在下载…';
-  results.innerHTML='<div class="search-empty">索引文件约 10 MB，请稍候，载入完成后自动显示结果。</div>';
+  results.innerHTML='<div class="search-empty">索引文件约 '+mb(IDXBYTES)+'，请稍候，载入完成后自动显示结果。</div>';
   setProgress(null);
   function next(){
     if(i>=n){finish();return;}
@@ -137,7 +137,7 @@ function loadScripts(){
 function loadParts(){
   var n=MF.parts.length,chunks=new Array(n),done=0,received=0,dead=false;
   loadMeta(0,0,n);
-  results.innerHTML='<div class="search-empty">索引文件约 10 MB，请稍候，载入完成后自动显示结果。</div>';
+  results.innerHTML='<div class="search-empty">索引文件约 '+mb(IDXBYTES)+'，请稍候，载入完成后自动显示结果。</div>';
   setProgress(IDXBYTES?0:null);
   MF.parts.forEach(function(u,k){
     fetch(u).then(function(r){
@@ -175,7 +175,7 @@ function load(){
   if(ready||loading)return;
   loading=true;
   meta.textContent='首次载入全文索引，正在读取清单…';
-  results.innerHTML='<div class="search-empty">索引文件约 10 MB，请稍候，载入完成后自动显示结果。</div>';
+  results.innerHTML='<div class="search-empty">正在读取索引清单，稍候按实际大小显示。</div>';
   setProgress(null);
   loadManifest();
 }
