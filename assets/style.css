@@ -2335,6 +2335,20 @@ html[data-gk-theme] ::highlight(tts-cur) { background: var(--gk-tts); color: #ff
 .gk-tts-title-btn.is-active { background: #2E9E5B; border-color: #2E9E5B; color: #fff; }
 .gk-tts-title-btn.is-active svg path { stroke: #fff; }
 
+/* 2026-12-26 院校标题图标气泡提示（地图/历史/声音，替代 title，视口自适应） */
+.g-htip {
+  position: fixed; z-index: 10030; display: none; padding: 5px 11px; border-radius: 6px;
+  background: #1F6FB2; color: #fff; font-size: 12.5px; line-height: 1.2;
+  font-family: 'Microsoft YaHei','PingFang SC',sans-serif; white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(31,78,121,.28); pointer-events: none;
+}
+.g-htip.show { display: block; }
+.g-htip::after { content: ""; position: absolute; left: 50%; bottom: -5px;
+  transform: translateX(-50%); border-width: 5px 6px 0 6px; border-style: solid;
+  border-color: #1F6FB2 transparent transparent transparent; }
+.g-htip.below::after { bottom: auto; top: -5px; border-width: 0 6px 5px 6px;
+  border-color: transparent transparent #1F6FB2 transparent; }
+
  
 @keyframes ttsPlayerIn {
   from { opacity: 0; transform: translateX(-50%) translateY(12px); }

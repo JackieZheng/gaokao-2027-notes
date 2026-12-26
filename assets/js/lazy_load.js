@@ -198,7 +198,7 @@ function go(h,kw){
 
 /* ===== v3.0.0 片段修复：朗读按钮 + 「注」角标（运行时） ===== */
 (function(){
-  var BTN='<button class="gk-tts-title-btn" type="button" data-anchor="{a}" aria-label="朗读本篇">'+
+  var BTN='<button class="gk-tts-title-btn" type="button" data-anchor="{a}" data-htip="朗读本篇" aria-label="朗读本篇">'+
     '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+
     '<path d="M4 9v6h4l5 4V5l-5 4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'+
     '<path d="M16.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'+
@@ -256,4 +256,35 @@ function go(h,kw){
     }
   });
   mo.observe(document.documentElement,{childList:true,subtree:true});
+})();
+
+
+/* ===== v5.0.4 院校标题图标气泡提示（替代 title，视口自适应） ===== */
+(function(){
+  var HTIP=null, hcur=null;
+  function ensure(){ if(HTIP)return; HTIP=document.createElement('div');
+    HTIP.className='g-htip'; HTIP.setAttribute('role','tooltip');
+    HTIP.setAttribute('aria-hidden','true'); document.body.appendChild(HTIP); }
+  function show(el){
+    var txt=el.getAttribute('data-htip'); if(!txt)return; ensure();
+    HTIP.textContent=txt; HTIP.classList.add('show'); HTIP.style.visibility='hidden';
+    var w=HTIP.offsetWidth, h=HTIP.offsetHeight, r=el.getBoundingClientRect(), gap=8;
+    var x=r.left+r.width/2-w/2, below=false, y=r.top-h-gap;
+    if(x<6)x=6; if(x+w>window.innerWidth-6)x=window.innerWidth-w-6;
+    if(y<6){ y=r.bottom+gap; below=true; }
+    HTIP.classList.toggle('below',below);
+    HTIP.style.left=Math.round(x)+'px'; HTIP.style.top=Math.round(y)+'px';
+    HTIP.style.visibility=''; hcur=el;
+  }
+  function hide(){ if(!HTIP)return; hcur=null; HTIP.classList.remove('show');
+    HTIP.setAttribute('aria-hidden','true'); HTIP.style.visibility=''; }
+  function find(e){ return e.target&&e.target.closest?e.target.closest('[data-htip]'):null; }
+  document.addEventListener('mouseover',function(e){ var el=find(e); if(el&&el!==hcur)show(el); });
+  document.addEventListener('mouseout',function(e){ var el=find(e);
+    if(el&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('[data-htip]')===el))hide(); });
+  document.addEventListener('focusin',function(e){ var el=find(e); if(el)show(el); });
+  document.addEventListener('focusout',function(e){ var el=find(e); if(el)hide(); });
+  document.addEventListener('click',function(e){ if(!find(e))hide(); });
+  window.addEventListener('scroll',hide,true);
+  window.addEventListener('resize',hide);
 })();
