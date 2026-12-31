@@ -18,6 +18,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei
 .note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:11px 15px;margin-top:14px;font-size:13px;color:#78350f}
 .bar{position:sticky;top:0;z-index:10;background:rgba(243,246,251,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin:16px 0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .bar input,.bar select{border:1px solid #cbd5e1;border-radius:8px;padding:8px 11px;font-size:13.5px;background:#fff;color:var(--ink);outline:none}
+.bar select{appearance:none;-webkit-appearance:none;-moz-appearance:none;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235a6b85' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center/14px 14px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.bar select:hover{border-color:#94a3b8;background-color:#f8fafc}
 .bar input{flex:1;min-width:200px}
 .bar input:focus,.bar select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,216,.1)}
 .bar .cnt{font-size:13px;color:var(--sub);margin-left:auto}
